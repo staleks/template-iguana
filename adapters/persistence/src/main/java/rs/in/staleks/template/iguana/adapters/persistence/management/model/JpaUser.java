@@ -11,7 +11,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import jakarta.validation.constraints.Size;
 import rs.in.staleks.template.iguana.adapters.persistence.AbstractAuditingEntity;
-import rs.in.staleks.template.iguana.domain.management.Account;
 
 @Entity
 @Table(name = "tbl_user")
@@ -34,7 +33,7 @@ public class JpaUser extends AbstractAuditingEntity<Long> {
 
     @ManyToOne
     @JoinColumn(name = "account_id")
-    private Account account;
+    private JpaAccount account;
 
     @Override
     public Long getId() {
@@ -61,11 +60,11 @@ public class JpaUser extends AbstractAuditingEntity<Long> {
         this.email = email;
     }
 
-    public Account getAccount() {
+    public JpaAccount getAccount() {
         return account;
     }
 
-    public void setAccount(final Account account) {
+    public void setAccount(final JpaAccount account) {
         this.account = account;
     }
 }

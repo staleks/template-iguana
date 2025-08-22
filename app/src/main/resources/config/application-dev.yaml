@@ -26,8 +26,11 @@ spring:
       max-lifetime: 1500000
       connection-timeout: 10000
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
     show-sql: true
     open-in-view: false
     hibernate:
       ddl-auto: validate
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/db.changelog-master.xml
+
